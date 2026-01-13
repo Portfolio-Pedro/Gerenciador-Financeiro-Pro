@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanSimple Pro | Smart Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.5;
+            padding-bottom: 90px; /* Espaço para menu mobile */
+        }
+
+        /* HEADER */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+
+        /* MENU DESKTOP: Oculto em telas menores que 1024px */
+        nav.menu-desktop { display: flex; gap: 8px; }
+        .menu-desktop button {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .menu-desktop button.active { background: var(--primary); color: white; }
+
+        /* AJUSTE RESPONSIVO DO MENU SUPERIOR */
+        @media (max-width: 1024px) {
+            .menu-desktop { display: none !important; }
+            header { padding: 0 1rem; }
+        }
+
+        main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* GRID E CARDS */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); position: relative; }
+        .stat-card span { font-size: 0.75rem; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; }
+        .stat-card h2 { font-size: 1.75rem; font-weight: 800; margin-top: 5px; }
+
+        /* FORMULÁRIOS */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .input-group { display: flex; flex-direction: column; gap: 4px; }
+        .input-group label { font-size: 0.75rem; font-weight: 700; color: var(--text-sub); }
+        input, select { padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 0.9rem; outline-color: var(--primary); }
+
+        .btn { background: var(--primary); color: white; border: none; padding: 0.8rem 1.2rem; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .btn-danger { background: #fee2e2; color: var(--danger); }
+
+        /* TABELAS */
+        .table-container { overflow-x: auto; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; min-width: 700px; }
+        th { text-align: left; padding: 1rem; font-size: 0.75rem; color: var(--text-sub); border-bottom: 2px solid var(--bg); }
+        td { padding: 1rem; font-size: 0.875rem; border-bottom: 1px solid var(--bg); }
+
+        /* MENU MOBILE (INFERIOR) */
+        .nav-mobile {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: white; display: flex; justify-content: space-around;
+            padding: 12px 5px; border-top: 1px solid var(--border); z-index: 1000;
+        }
+        .nav-mobile button {
+            background: none; border: none; flex: 1; display: flex; flex-direction: column; align-items: center;
+            gap: 4px; color: var(--text-sub); font-size: 0.65rem; font-weight: 700; cursor: pointer;
+        }
+        .nav-mobile button.active { color: var(--primary); }
+        .nav-mobile i { font-size: 1.5rem; font-style: normal; margin-bottom: 2px; }
+
+        /* OCULTAR NAV MOBILE NO DESKTOP */
+        @media (min-width: 1025px) { .nav-mobile { display: none; } }
+
+        /* BADGES */
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
+        .badge-pessoal { background: #e0e7ff; color: #4338ca; }
+        .badge-negocio { background: #fef3c7; color: #92400e; }
+        
+        .alert { padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-weight: 600; background: #fee2e2; border: 1px solid #fecaca; color: #991b1b; display: none; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">💰 FinanSimple Pro</div>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <input type="month" id="filterMonth" onchange="init()" style="border: none; font-weight: 700; color: var(--primary); cursor: pointer; background: transparent;">
+        
+        <!-- Menu Desktop: Só aparece em telas grandes -->
+        <nav class="menu-desktop">
+            <button onclick="showTab('tab-dash')" id="btn-tab-dash" class="active">Painel</button>
+            <button onclick="showTab('tab-trans')" id="btn-tab-trans">Transações</button>
+            <button onclick="showTab('tab-contas')" id="btn-tab-contas">Contas & Fixos</button>
+            <button onclick="showTab('tab-reports')" id="btn-tab-reports">Análises</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div id="projecao-alerta" class="alert">⚠️ Atenção: Sua projeção aponta saldo NEGATIVO para os próximos meses. Revise seus custos!</div>
+
+    <!-- PAINEL -->
+    <section id="tab-dash" class="tab-content">
+        <div class="grid-3">
+            <div class="card stat-card">
+                <span>Entradas (Mês)</span>
+                <h2 id="dash-in" style="color: var(--success);">R$ 0,00</h2>
+            </div>
+            <div class="card stat-card">
+                <span>Saídas (Mês)</span>
+                <h2 id="dash-out" style="color: var(--danger);">R$ 0,00</h2>
+            </div>
+            <div class="card stat-card">
+             <span>Saldo do Mês</span>
+              <h2 id="dash-month">R$ 0,00</h2>
+            </div>
+            <div class="card stat-card">
+                <span>Carteira Geral</span>
+                <h2 id="dash-total">R$ 0,00</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Projeção Inteligente (Próximos 3 Meses)</h3>
+            <p style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 1.5rem;">Considera sua média histórica de ganhos, gastos fixos e despesas agendadas (incluindo parcelas de cartão).</p>
+            <div class="grid-3" id="prog-grid"></div>
+        </div>
+    </section>
+
+    <!-- TRANSAÇÕES -->
+    <section id="tab-trans" class="tab-content" style="display:none;">
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3>Novo Lançamento Individual</h3>
+            <form onsubmit="addEntry(event)" class="form-grid">
+                <div class="input-group"><label>Data</label><input type="date" id="t-date" required></div>
+                <div class="input-group"><label>Descrição</label><input type="text" id="t-desc" placeholder="Ex: Supermercado" required></div>
+                <div class="input-group"><label>Valor (R$)</label><input type="number" step="0.01" id="t-val" required></div>
+                <div class="input-group"><label>Tipo</label><select id="t-type"><option value="out">Despesa</option><option value="in">Receita</option></select></div>
+                <div class="input-group"><label>Conta</label><select id="t-acc" class="acc-select"></select></div>
+                <div class="input-group"><label>Origem</label><select id="t-origin"><option value="pessoal">Pessoal</option><option value="negocio">Negócio (MEI)</option></select></div>
+                <button type="submit" class="btn">Salvar</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Data</th><th>Descrição</th><th>Conta</th><th>Origem</th><th>Valor</th><th>Ação</th></tr></thead>
+                    <tbody id="table-trans"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTAS E FIXOS -->
+    <section id="tab-contas" class="tab-content" style="display:none;">
+        <div class="grid-3" style="grid-template-columns: 1fr;">
+            <!-- CARTÃO DE CRÉDITO -->
+            <div class="card">
+                <h3>Lançar Compra Parcelada (Cartão)</h3>
+                <p style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 1rem;">As parcelas serão geradas automaticamente para os próximos meses.</p>
+                <form onsubmit="handleInstallments(event)" class="form-grid">
+                    <div class="input-group"><label>Data 1ª Parcela</label><input type="date" id="c-date" required></div>
+                    <div class="input-group"><label>Item/Local</label><input type="text" id="c-desc" placeholder="Ex: Notebook" required></div>
+                    <div class="input-group"><label>Valor Total</label><input type="number" step="0.01" id="c-val" required></div>
+                    <div class="input-group"><label>Parcelas</label><input type="number" id="c-num" min="1" value="1" required></div>
+                    <div class="input-group"><label>Cartão/Conta</label><select id="c-acc" class="acc-select"></select></div>
+                    <div class="input-group"><label>Origem</label><select id="c-origin"><option value="pessoal">Pessoal</option><option value="negocio">Negócio</option></select></div>
+                    <button type="submit" class="btn">Lançar Cartão</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 1.5rem;">
+            <div class="card">
+                <h3>Minhas Contas/Bancos</h3>
+                <div style="display: flex; gap: 8px; margin: 1rem 0;">
+                    <input type="text" id="acc-name-new" placeholder="Ex: Nubank" style="flex:1">
+                    <button onclick="createAccount()" class="btn">Criar</button>
+                </div>
+                <div id="acc-list" style="display: grid; gap: 10px;"></div>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <h3>Despesas Fixas Automáticas</h3>
+                <form onsubmit="addFixed(event)" class="form-grid">
+                    <input type="text" id="f-name" placeholder="Ex: Aluguel" required>
+                    <input type="number" id="f-val" placeholder="Valor" required>
+                    <input type="number" id="f-day" placeholder="Dia" min="1" max="28" required>
+                    <button type="submit" class="btn">Cadastrar</button>
+                </form>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Descrição</th><th>Valor</th><th>Vencimento</th><th>Ação</th></tr></thead>
+                        <tbody id="table-fixed"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANÁLISES -->
+    <section id="tab-reports" class="tab-content" style="display:none;">
+        <div class="grid-3">
+            <div class="card" id="rep-origin"></div>
+            <div class="card" id="rep-mei"></div>
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <h3 id="rep-status-title">Status Financeiro</h3>
+                <h2 id="rep-status-val" style="margin-top: 10px;">--</h2>
+            </div>
+        </div>
+    </section>
+</main>
+
+<nav class="nav-mobile">
+    <button onclick="showTab('tab-dash')" id="m-dash" class="active"><i>🏠</i><span>Painel</span></button>
+    <button onclick="showTab('tab-trans')" id="m-trans"><i>💸</i><span>Lançar</span></button>
+    <button onclick="showTab('tab-contas')" id="m-contas"><i>💳</i><span>Contas</span></button>
+    <button onclick="showTab('tab-reports')" id="m-reports"><i>📈</i><span>Análises</span></button>
+</nav>
+
+<script>
+    let db = {
+        transactions: JSON.parse(localStorage.getItem('fs_pro_t')) || [],
+        accounts: JSON.parse(localStorage.getItem('fs_pro_a')) || ['Carteira', 'Nubank'],
+        fixed: JSON.parse(localStorage.getItem('fs_pro_f')) || [],
+        lastFixed: localStorage.getItem('fs_pro_lf') || ""
+    };
+
+    function save() {
+        localStorage.setItem('fs_pro_t', JSON.stringify(db.transactions));
+        localStorage.setItem('fs_pro_a', JSON.stringify(db.accounts));
+        localStorage.setItem('fs_pro_f', JSON.stringify(db.fixed));
+        localStorage.setItem('fs_pro_lf', db.lastFixed);
+    }
+
+    window.onload = () => {
+        const month = new Date().toISOString().substring(0, 7);
+        document.getElementById('filterMonth').value = month;
+        checkFixed(month);
+        init();
+    };
+
+    function init() {
+        const month = document.getElementById('filterMonth').value;
+        renderDash(month);
+        renderTransactions(month);
+        renderAccounts();
+        renderFixed();
+        renderReports(month);
+        updateSelects();
+    }
+
+    function showTab(id) {
+        document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        document.querySelectorAll('.menu-desktop button, .nav-mobile button').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-' + id)?.classList.add('active');
+        document.getElementById('m-' + id.split('-')[1])?.classList.add('active');
+    }
+
+    // CRUD TRANSAÇÕES
+    function addEntry(e) {
+        e.preventDefault();
+        const entry = {
+            id: Date.now(),
+            date: document.getElementById('t-date').value,
+            month: document.getElementById('t-date').value.substring(0, 7),
+            desc: document.getElementById('t-desc').value,
+            val: parseFloat(document.getElementById('t-val').value),
+            type: document.getElementById('t-type').value,
+            acc: document.getElementById('t-acc').value,
+            origin: document.getElementById('t-origin').value
+        };
+        db.transactions.push(entry);
+        save(); e.target.reset(); init();
+    }
+
+    // FUNCIONALIDADE CARTÃO DE CRÉDITO (DO PRIMEIRO CÓDIGO)
+    function handleInstallments(e) {
+        e.preventDefault();
+        const firstDate = document.getElementById('c-date').value;
+        const desc = document.getElementById('c-desc').value;
+        const totalVal = parseFloat(document.getElementById('c-val').value);
+        const installments = parseInt(document.getElementById('c-num').value);
+        const acc = document.getElementById('c-acc').value;
+        const origin = document.getElementById('c-origin').value;
+        const valPerMonth = totalVal / installments;
+        const planId = Date.now();
+
+        for(let i=0; i < installments; i++) {
+            let d = new Date(firstDate + "T12:00:00");
+            d.setMonth(d.getMonth() + i);
+            
+            db.transactions.push({
+                id: Date.now() + Math.random(),
+                planId: planId, // Para apagar o grupo se desejar futuramente
+                date: d.toISOString().substring(0, 10),
+                month: d.toISOString().substring(0, 7),
+                desc: `${desc} (${i+1}/${installments})`,
+                val: valPerMonth,
+                type: 'out',
+                acc: acc,
+                origin: origin
+            });
+        }
+        save(); e.target.reset(); init();
+        alert('Parcelas geradas com sucesso!');
+    }
+
+    function deleteEntry(id) {
+        db.transactions = db.transactions.filter(t => t.id !== id);
+        save(); init();
+    }
+
+    // CONTAS
+    function createAccount() {
+        const name = document.getElementById('acc-name-new').value.trim();
+        if(name && !db.accounts.includes(name)) {
+            db.accounts.push(name);
+            save(); init();
+            document.getElementById('acc-name-new').value = '';
+        }
+    }
+
+    function removeAccount(name) {
+        if(confirm(`Excluir conta ${name}?`)) {
+            db.accounts = db.accounts.filter(a => a !== name);
+            save(); init();
+        }
+    }
+
+    // FIXOS
+    function addFixed(e) {
+        e.preventDefault();
+        db.fixed.push({
+            id: Date.now(),
+            name: document.getElementById('f-name').value,
+            val: parseFloat(document.getElementById('f-val').value),
+            day: document.getElementById('f-day').value
+        });
+        save(); e.target.reset(); init();
+    }
+
+    function removeFixed(id) {
+        db.fixed = db.fixed.filter(f => f.id !== id);
+        save(); init();
+    }
+
+    function checkFixed(currentMonth) {
+        if(db.lastFixed !== currentMonth) {
+            db.fixed.forEach(f => {
+                const fixedExists = db.transactions.find(t => t.desc === `[FIXO] ${f.name}` && t.month === currentMonth);
+                if(!fixedExists) {
+                    db.transactions.push({
+                        id: Date.now() + Math.random(),
+                        date: `${currentMonth}-${f.day.toString().padStart(2,'0')}`,
+                        month: currentMonth,
+                        desc: `[FIXO] ${f.name}`,
+                        val: f.val, type: 'out', acc: db.accounts[0], origin: 'pessoal'
+                    });
+                }
+            });
+            db.lastFixed = currentMonth;
+            save();
+        }
+    }
+
+    // RENDERIZAÇÃO
+    function renderDash(month) {
+        const mTrans = db.transactions.filter(t => t.month === month);
+        const inc = mTrans.filter(t => t.type === 'in').reduce((a, b) => a + b.val, 0);
+        const exp = mTrans.filter(t => t.type === 'out').reduce((a, b) => a + b.val, 0);
+        const global = db.transactions.reduce((acc, t) => t.type === 'in' ? acc + t.val : acc - t.val, 0);
+
+        const monthBalance = inc - exp;
+
+        document.getElementById('dash-in').innerText = `R$ ${inc.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+        document.getElementById('dash-out').innerText = `R$ ${exp.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+       
+        document.getElementById('dash-month').innerText = `R$ ${monthBalance.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+        document.getElementById('dash-month').style.color = monthBalance < 0 ? 'var(--danger)' : 'var(--success)';
+
+        document.getElementById('dash-total').innerText = `R$ ${global.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+        document.getElementById('dash-total').style.color = global < 0 ? 'var(--danger)' : 'var(--success)';
+
+        renderProjection(month, inc);
+    }
+
+    function renderProjection(month, currentInc) {
+        const grid = document.getElementById('prog-grid');
+        const alertBox = document.getElementById('projecao-alerta');
+        let html = '';
+        let hasNegative = false;
+        const histIn = db.transactions.filter(t => t.type === 'in');
+        const countMonths = new Set(histIn.map(t => t.month)).size || 1;
+        const avgRev = histIn.reduce((a, b) => a + b.val, 0) / countMonths;
+        const fixedTotal = db.fixed.reduce((a, b) => a + b.val, 0);
+
+        let dateView = new Date(month + "-02");
+        for(let i=1; i<=3; i++) {
+            dateView.setMonth(dateView.getMonth() + 1);
+            const mLabel = dateView.toISOString().substring(0, 7);
+            const scheduledExp = db.transactions
+                .filter(t => t.month === mLabel && t.type === 'out' && !t.desc.includes('[FIXO]'))
+                .reduce((a, b) => a + b.val, 0);
+
+            const res = avgRev - (fixedTotal + scheduledExp);
+            if (res < 0) hasNegative = true;
+
+            html += `
+                <div class="card" style="border-top: 4px solid ${res < 0 ? 'var(--danger)' : 'var(--primary)'}">
+                    <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-sub)">${mLabel.split('-').reverse().join('/')}</span>
+                    <h3 style="color: ${res < 0 ? 'var(--danger)' : 'var(--text-main)'}; margin: 5px 0;">R$ ${res.toLocaleString('pt-br', {minimumFractionDigits: 2})}</h3>
+                    <div style="font-size: 0.6rem; color: var(--text-sub); line-height: 1.2">
+                        (+) R$ ${avgRev.toFixed(0)} (Média Rec.)<br>
+                        (-) R$ ${fixedTotal.toFixed(0)} (Fixos)<br>
+                        ${scheduledExp > 0 ? `(-) R$ ${scheduledExp.toFixed(0)} (Agendados/Cartão)` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        grid.innerHTML = html;
+        alertBox.style.display = hasNegative ? 'block' : 'none';
+    }
+
+    function renderTransactions(month) {
+        const tbody = document.getElementById('table-trans');
+        const list = db.transactions.filter(t => t.month === month).sort((a,b) => new Date(b.date) - new Date(a.date));
+        tbody.innerHTML = list.map(t => `
+            <tr>
+                <td>${t.date.split('-').reverse().join('/')}</td>
+                <td><strong>${t.desc}</strong></td>
+                <td><span class="badge" style="background:#f1f5f9">${t.acc}</span></td>
+                <td><span class="badge badge-${t.origin}">${t.origin}</span></td>
+                <td style="font-weight:700; color: ${t.type === 'in' ? 'var(--success)' : 'var(--danger)'}">
+                    R$ ${t.val.toFixed(2)}
+                </td>
+                <td><button onclick="deleteEntry(${t.id})" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.7rem;">Apagar</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderAccounts() {
+        document.getElementById('acc-list').innerHTML = db.accounts.map(acc => {
+            const bal = db.transactions.filter(t => t.acc === acc).reduce((a, b) => b.type === 'in' ? a + b.val : a - b.val, 0);
+            return `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border-radius: 10px;">
+                    <span style="font-weight: 700;">${acc}</span>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: 800; color: ${bal < 0 ? 'var(--danger)' : 'var(--success)'}">R$ ${bal.toFixed(2)}</span>
+                        <button onclick="removeAccount('${acc}')" style="border:none; background:none; color:var(--danger); cursor:pointer; font-weight:bold;">&times;</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderFixed() {
+        document.getElementById('table-fixed').innerHTML = db.fixed.map(f => `
+            <tr>
+                <td>${f.name}</td>
+                <td>R$ ${f.val.toFixed(2)}</td>
+                <td>Todo dia ${f.day}</td>
+                <td><button onclick="removeFixed(${f.id})" class="btn btn-danger" style="padding: 5px 10px;">Remover</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderReports(month) {
+        const mTrans = db.transactions.filter(t => t.month === month);
+        const pExp = mTrans.filter(t => t.origin === 'pessoal' && t.type === 'out').reduce((a,b)=>a+b.val,0);
+        const nExp = mTrans.filter(t => t.origin === 'negocio' && t.type === 'out').reduce((a,b)=>a+b.val,0);
+        const nInc = mTrans.filter(t => t.origin === 'negocio' && t.type === 'in').reduce((a,b)=>a+b.val,0);
+        document.getElementById('rep-origin').innerHTML = `<h3>Gastos Por Origem</h3><p style="margin-top:10px">Pessoal: <b>R$ ${pExp.toFixed(2)}</b></p><p>Negócio: <b>R$ ${nExp.toFixed(2)}</b></p>`;
+        document.getElementById('rep-mei').innerHTML = `<h3>Resultado MEI (Lucro)</h3><h2 style="margin-top:10px; color:${(nInc-nExp)<0?'var(--danger)':'var(--success)'}">R$ ${(nInc-nExp).toFixed(2)}</h2>`;
+        const bal = nInc - nExp;
+        document.getElementById('rep-status-val').innerText = bal > 0 ? 'Positivo' : 'Alerta';
+        document.getElementById('rep-status-val').style.color = bal > 0 ? 'var(--success)' : 'var(--danger)';
+    }
+
+    function updateSelects() {
+        document.querySelectorAll('.acc-select').forEach(s => {
+            const current = s.value;
+            s.innerHTML = db.accounts.map(a => `<option value="${a}">${a}</option>`).join('');
+            if(current) s.value = current;
+        });
+    }
+</script>
+</body>
+</html>
